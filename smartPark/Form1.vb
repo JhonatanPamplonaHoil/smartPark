@@ -3,10 +3,15 @@ Imports System.IO
 
 Public Class Form1
 
+    ' Declaramos la variable miembro de la clase para el ESP32-CAM
     Dim WithEvents SerialPort1 As New SerialPort()
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         cargarPuertos()
+
+        ' Estado inicial del cuadro de la cámara al abrir el programa
+        EstaCam1.Text = "Desconectado"
+        EstaCam1.BackColor = Color.LightGray
     End Sub
 
     Private Sub cargarPuertos()
@@ -40,13 +45,21 @@ Public Class Form1
                 ' Abrimos el puerto
                 SerialPort1.Open()
 
-                ' CORREGIDO: Usamos tu función RegistrarAccion en lugar de AppendText
+                ' Actualizamos el cuadro de estado a Conectado (Fondo Verde)
+                EstaCam1.Text = "Conectado"
+                EstaCam1.BackColor = Color.LightGreen
+
+                ' Registramos la acción en la lista inferior
                 RegistrarAccion("Conectado exitosamente al puerto: " & SerialPort1.PortName)
             Else
                 MessageBox.Show("Por favor, selecciona un puerto COM válido de la lista antes de conectar.")
             End If
 
         Catch ex As Exception
+            ' Si falla la conexión, actualizamos el cuadro de estado a Error (Fondo Rojo/Rosa)
+            EstaCam1.Text = "Error"
+            EstaCam1.BackColor = Color.MistyRose
+
             ' Captura errores comunes (ej. si el puerto está ocupado por el Monitor Serie de Arduino)
             MessageBox.Show("Error al intentar conectar con el ESP32-CAM: " & ex.Message)
         End Try
@@ -60,8 +73,12 @@ Public Class Form1
                 ' Cerramos el puerto de forma segura
                 SerialPort1.Close()
 
-                ' CORREGIDO: Usamos tu función RegistrarAccion en lugar de AppendText
-                RegistrarAccion("Puerto cerrado. Desconectado de la cámara con éxito.")
+                ' Actualizamos el cuadro de estado a Desconectado (Fondo Gris)
+                EstaCam1.Text = "Desconectado"
+                EstaCam1.BackColor = Color.LightGray
+
+                ' Registramos la desconexión en la lista inferior
+                RegistrarAccion("Se ha desconenctado la camará con exito.")
             Else
                 ' Si intentan desconectar cuando ya estaba cerrado, avisamos en la consola
                 RegistrarAccion("El puerto ya se encuentra cerrado.")
