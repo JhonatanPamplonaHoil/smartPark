@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SmartPark - GUI (main.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/main.py",
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}/python",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "SmartPark - Headless (smartpark.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/smartpark.py",
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}/python",
+      "console": "integratedTerminal"
+    }
+  ]
+}

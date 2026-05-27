@@ -1,0 +1,46 @@
+# Entorno virtual
+venv/
+env/
+ENV/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dotenv
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Datos locales
+data/
+calibration/
+*.jpg
+*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.pytest_cache/
+coverage/
+
+# Build
+dist/
+build/
+*.egg-info/
