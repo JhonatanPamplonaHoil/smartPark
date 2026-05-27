@@ -41,7 +41,7 @@ Partial Class Form1
         '
         'BtnConectar1
         '
-        Me.BtnConectar1.Location = New System.Drawing.Point(94, 293)
+        Me.BtnConectar1.Location = New System.Drawing.Point(32, 318)
         Me.BtnConectar1.Name = "BtnConectar1"
         Me.BtnConectar1.Size = New System.Drawing.Size(87, 23)
         Me.BtnConectar1.TabIndex = 0
@@ -50,7 +50,7 @@ Partial Class Form1
         '
         'BtnDesconectar1
         '
-        Me.BtnDesconectar1.Location = New System.Drawing.Point(219, 293)
+        Me.BtnDesconectar1.Location = New System.Drawing.Point(167, 318)
         Me.BtnDesconectar1.Name = "BtnDesconectar1"
         Me.BtnDesconectar1.Size = New System.Drawing.Size(94, 23)
         Me.BtnDesconectar1.TabIndex = 1
@@ -77,9 +77,9 @@ Partial Class Form1
         '
         'ViCam1
         '
-        Me.ViCam1.Location = New System.Drawing.Point(76, 120)
+        Me.ViCam1.Location = New System.Drawing.Point(59, 116)
         Me.ViCam1.Name = "ViCam1"
-        Me.ViCam1.Size = New System.Drawing.Size(256, 159)
+        Me.ViCam1.Size = New System.Drawing.Size(309, 196)
         Me.ViCam1.TabIndex = 4
         Me.ViCam1.TabStop = False
         '
